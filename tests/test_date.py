@@ -12,8 +12,8 @@ from ged4py.calendar import (
     FrenchDate,
     GregorianDate,
     HebrewDate,
-    JulianDate,
     HijriDate,
+    JulianDate,
 )
 from ged4py.date import (
     DateValue,

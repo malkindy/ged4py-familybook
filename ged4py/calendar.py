@@ -1,7 +1,6 @@
 """Module for parsing and representing calendar dates in gedcom format."""
 
 from __future__ import annotations
-from calendar import calendar
 
 __all__ = [
     "CalendarDate",
@@ -25,7 +24,20 @@ import convertdate.julian
 
 MONTHS_GREG = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 MONTHS_HEBR = ["TSH", "CSH", "KSL", "TVT", "SHV", "ADR", "ADS", "NSN", "IYR", "SVN", "TMZ", "AAV", "ELL"]
-MONTHS_HIJRI = ["MUHAR", "SAFAR", "RABIA", "RABIT", "JUMAA", "JUMAT", "RAJAB", "SHAAB", "RAMAD", "SHAWW", "DHUAQ", "DHUAH"]
+MONTHS_HIJRI = [
+    "MUHAR",
+    "SAFAR",
+    "RABIA",
+    "RABIT",
+    "JUMAA",
+    "JUMAT",
+    "RAJAB",
+    "SHAAB",
+    "RAMAD",
+    "SHAWW",
+    "DHUAQ",
+    "DHUAH",
+]
 MONTHS_FREN = [
     "VEND",
     "BRUM",
@@ -668,6 +680,7 @@ class FrenchDate(CalendarDate):
     def accept(self, visitor: CalendarDateVisitor) -> Any:
         return visitor.visitFrench(self)
 
+
 class HijriDate(CalendarDate):
     """Implementation of `CalendarDate` for Hijri calendar.
 
@@ -817,3 +830,11 @@ class CalendarDateVisitor(metaclass=abc.ABCMeta):
             returned from `CalendarDate.accept()` method.
         """
         raise NotImplementedError()
+
+    def visitHijri(self, date: HijriDate) -> Any:
+        """Visit an instance of `HijriDate` type.
+
+        Override this method to support Hijri dates.
+        Existing calendar visitors remain compatible.
+        """
+        raise NotImplementedError("This visitor does not support Hijri dates.")

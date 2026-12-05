@@ -13,7 +13,7 @@ from ged4py.parser import GedcomReader
 
 
 def show_date(title, event):
-
+    """Display the parsed calendar date."""
     print(title)
     print("-" * len(title))
 
@@ -28,7 +28,6 @@ def show_date(title, event):
     print("str            :", date_value)
 
     if hasattr(date_value, "date"):
-
         cal = date_value.date
 
         print()
@@ -45,10 +44,8 @@ def show_date(title, event):
 
 
 def main():
-
-    args_parser = argparse.ArgumentParser(
-        description="Inspect GEDCOM calendar dates."
-    )
+    """Run the calendar demonstration."""
+    args_parser = argparse.ArgumentParser(description="Inspect GEDCOM calendar dates.")
 
     args_parser.add_argument("gedcom_file")
     args_parser.add_argument("person_id")
@@ -56,9 +53,7 @@ def main():
     args = args_parser.parse_args()
 
     with GedcomReader(args.gedcom_file) as parser:
-
         for person in parser.records0("INDI"):
-
             if person.xref_id != args.person_id:
                 continue
 
