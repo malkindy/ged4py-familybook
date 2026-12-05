@@ -9,10 +9,11 @@ Usage:
 
 import argparse
 
+from ged4py.model import Individual, Record
 from ged4py.parser import GedcomReader
 
 
-def show_date(title, event):
+def show_date(title: str, event: Record | None) -> None:
     """Display the parsed calendar date."""
     print(title)
     print("-" * len(title))
@@ -43,7 +44,7 @@ def show_date(title, event):
     print()
 
 
-def main():
+def main() -> int:
     """Run the calendar demonstration."""
     args_parser = argparse.ArgumentParser(description="Inspect GEDCOM calendar dates.")
 
@@ -54,6 +55,7 @@ def main():
 
     with GedcomReader(args.gedcom_file) as parser:
         for person in parser.records0("INDI"):
+            assert isinstance(person, Individual)
             if person.xref_id != args.person_id:
                 continue
 

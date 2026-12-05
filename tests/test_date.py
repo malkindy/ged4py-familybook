@@ -199,8 +199,8 @@ class TestDetailDate(unittest.TestCase):
         hdate = HebrewDate(2017, "TSH", 22)
         self.assertEqual(hdate.key(), (1084542.5, 0))
 
-        hdate = HijriDate(1379, "RAMAD", 4)
-        self.assertEqual(hdate.key(), (2436995.5, 0))
+        hidate = HijriDate(1379, "RAMAD", 4)
+        self.assertEqual(hidate.key(), (2436995.5, 0))
 
         jdate = JulianDate(1000)
         self.assertEqual(jdate.key(), (2086672.5, 1))
