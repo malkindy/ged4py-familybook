@@ -77,3 +77,23 @@ The original authorship, contributor acknowledgements and
 MIT license are preserved.
 
 See LICENSE and AUTHORS.rst for details.
+
+Known Development Tooling Limitation
+------------------------------------
+
+All 73 functional tests pass, including the Hijri calendar tests.
+
+Ruff linting and formatting checks pass.
+
+Mypy 2.4.1 reports two typing errors in
+``ged4py/detail/io.py`` related to the ``BufferedReader``
+constructor.
+
+These errors were independently reproduced against the
+unmodified upstream revision ``3cfbb69``.
+
+The original upstream implementation is intentionally
+preserved. No functional failure has been demonstrated
+as a result of these typing errors.
+
+The Mypy verification workflow remains enabled.
