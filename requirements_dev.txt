@@ -1,0 +1,11 @@
+pip>=9.0.0
+ansel
+convertdate
+wheel
+coverage
+Sphinx>=3.0
+cryptography
+PyYAML
+pytest
+numpydoc
+build
